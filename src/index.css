@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  margin-top: 10px;
+  scroll-margin-top: 80px;
+}
