@@ -1,5 +1,5 @@
-import Check from "../components/toggleBtn";
-const navbar = () => {
+import ToggleBtn from "../components/toggleBtn";
+const navbar = ({ isOn, handleToggle }) => {
   return (
     <>
       <div className="w-full h-20 px-30 flex justify-between items-center">
@@ -26,12 +26,12 @@ const navbar = () => {
         <div>
           <a
             href="#contact"
-            className="px-10 text-2xl font-semibold bg-purple-500"
+            className="px-10 text-xl font-semibold bg-purple-500 rounded-2xl"
           >
             Let's talk
           </a>
         </div>
-        <Check />
+        <ToggleBtn isOn={isOn} handleToggle={handleToggle} />
       </div>
       <hr className="ml-20 mr-20" />
     </>

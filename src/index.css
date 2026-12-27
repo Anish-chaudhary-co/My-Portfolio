@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* @theme {
+  --animate: what 3s ease-in-out infinite;
+
+  @keyframes what {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(600px);
+    }
+  }
+} */
+
 html {
   scroll-behavior: smooth;
 }
@@ -7,4 +20,32 @@ html {
 section {
   margin-top: 10px;
   scroll-margin-top: 80px;
+  margin-left: 80px;
+  margin-right: 80px;
+  border-radius: 10px;
+  /* animation: what 3s ease infinite; */
 }
+
+/* @keyframes what {
+  from {
+    transform: translateX(0px);
+  }
+  to {
+    transform: translateX(200px);
+  }
+} */
+
+/* #btn {
+  border: 1px solid black;
+  background-color: green;
+  transition: all 0.5s ease-in-out;
+}
+
+#btn:hover {
+  background-color: purple;
+  color: green; */
+/* transform: translateX(60px); */
+/* transform: rotate(45deg); */
+/* transform: scale(2.5); */
+/* transform: skew(30deg); */
+/* } */
