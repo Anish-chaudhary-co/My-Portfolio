@@ -9,6 +9,8 @@ import Skills from "./Pages/skills";
 import Contact from "./Pages/contact";
 import Footer from "./includes/footer";
 
+import Spotlight from "./components/Spotlight";
+
 function App() {
   const [isOn, setIsOn] = useState(false);
 
@@ -18,7 +20,9 @@ function App() {
 
   return (
     <>
+      <Spotlight />
       <div
+        id="portfolio"
         className={`${isOn ? "bg-black text-white" : "bg-white text-black"}`}
       >
         <Navbar isOn={isOn} handleToggle={handleToggle} />
