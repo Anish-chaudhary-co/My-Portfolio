@@ -1,7 +1,7 @@
 import { useState } from "react";
 import ToggleBtn from "../components/toggleBtn";
 
-const topic = ["Projects", "Skills", "About", "Contact"];
+const topic = ["Home", "Projects", "Skills", "Blogs", "Contact"];
 
 const navbar = ({ isOn, handleToggle }) => {
   const [open, setOpen] = useState(true);
@@ -11,8 +11,10 @@ const navbar = ({ isOn, handleToggle }) => {
   };
   return (
     <>
-      <div className="hidden w-full h-20 px-30 md:flex justify-between items-center shadow-indigo-500/50 shadow-lg">
-        <div>Anish chaudhary</div>
+      <div
+        className={`hidden w-full h-20 fixed z-50 px-50 md:flex justify-between items-center border-b border-slate-200 shadow-indigo-500/50 shadow-lg ${isOn ? "bg-black" : "bg-white"}`}
+      >
+        <div className="font-bold text-2xl text-purple-500">Anish </div>
 
         <ul className="md:flex gap-10 cursor-pointer">
           {topic.map((item) => (
@@ -22,15 +24,15 @@ const navbar = ({ isOn, handleToggle }) => {
           ))}
         </ul>
 
-        <div>
+        <div className="flex gap-4 items-center">
+          <ToggleBtn isOn={isOn} handleToggle={handleToggle} />
           <a
             href="#contact"
-            className="px-10 text-xl font-semibold bg-purple-500 rounded-2xl"
+            className="px-10 text-xl bg-purple-500 rounded-2xl"
           >
-            Let's talk
+            Hire me
           </a>
         </div>
-        <ToggleBtn isOn={isOn} handleToggle={handleToggle} />
       </div>
 
       {/* mobile */}

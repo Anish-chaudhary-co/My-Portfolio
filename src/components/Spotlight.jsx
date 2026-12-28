@@ -1,31 +1,66 @@
-import { use } from "react";
-import { useEffect, useState, useRef } from "react";
+import { useRef, useEffect } from "react";
 
-const Spotlight = () => {
-  //   useEffect(() => {
-  //     window.addEventListener("mousemove", (e) => {
-  //       //   console.log(e.clientX);
-  //       //   console.log(e.clientY);
+const Spotlight = ({
+  isOn,
+  children,
+  className = "p-20",
+  color = "rgba(174, 172, 255, 1)",
+  background = isOn ? "black" : "white",
+  radius = 150,
+}) => {
+  const frameRef = useRef(null);
 
-  //       const port = document.getElementById("portfolio");
-  //       const rect = port.getBoundingClientRect();
-  //       console.log("top : ", rect.top + window.scrollY);
-  //       console.log("bottom : ", rect.bottom + window.scrollY);
+  const handleMove = (e) => {
+    const element = e.currentTarget;
+    const rect = element.getBoundingClientRect();
 
-  //       if (e.clientX < rect.left) {
-  //         console.log("mouse is on left side");
-  //       }
-  //       if (e.clientX > rect.right) {
-  //         console.log("mouse is on right side");
-  //       }
-  //     });
-  //   }, []);
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
 
-  const bodRef = useRef(null);
+    if (frameRef.current !== null) {
+      cancelAnimationFrame(frameRef.current);
+    }
+
+    frameRef.current = requestAnimationFrame(() => {
+      element.style.setProperty("--mouse-x", `${x}px`);
+      element.style.setProperty("--mouse-y", `${y}px`);
+      frameRef.current = null;
+    });
+  };
+
+  const handleLeave = (e) => {
+    if (frameRef.current !== null) {
+      cancelAnimationFrame(frameRef.current);
+      frameRef.current = null;
+    }
+
+    e.currentTarget.style.removeProperty("--mouse-x");
+    e.currentTarget.style.removeProperty("--mouse-y");
+  };
+
+  useEffect(() => {
+    return () => {
+      if (frameRef.current !== null) {
+        cancelAnimationFrame(frameRef.current);
+      }
+    };
+  }, []);
 
   return (
-    <div>
-      <div>Spotlight</div>
+    <div
+      className={className}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      style={{
+        backgroundColor: background,
+        backgroundImage: `radial-gradient(
+          circle ${radius}px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+          ${color},
+          transparent 50%
+        )`,
+      }}
+    >
+      {children}
     </div>
   );
 };
