@@ -4,41 +4,46 @@ import Profile from "../assets/profile.png";
 const home = ({ isOn }) => {
   return (
     <>
-      <section id="home" className="spotlight h-screen pt-20 p-8 flex gap-50">
-        <div className="flex flex-col mt-40 h-0 w-full border gap-8">
-          <span className=" text-6xl font-bold">
-            <h1 className="flex">
-              Hi,I'm <p className="text-purple-500"> Anish </p>,
+      <section
+        id="home"
+        className="spotlight border h-screen md:pt-20 mt-20 md:mt-10 flex flex-col md:flex-row gap-6 md:gap-50"
+      >
+        <div className="px-1 py-1 md:h-[500px] md:w-[600px] border rounded-4xl border-indigo-500/50 overflow-hidden transition-transform duration-400 ease-in-out hover:scale-110">
+          <img
+            src={Profile}
+            alt="img"
+            className="h-full w-full object-cover object-center rounded-4xl"
+          />
+        </div>
+        <div className="flex flex-col mt-20 md:mt-40 w-full gap-8">
+          <span className=" text-4xl md:text-6xl font-bold">
+            <h1 className="flex transition-transform duration-400 ease-in-out hover:scale-110">
+              Hi,I'm <p className="text-purple-500"> Anish,</p>
             </h1>
-            <h1>a Frontend developer</h1>
+            <h1 className="transition-transform duration-400 ease-in-out hover:scale-110">
+              a Frontend developer
+            </h1>
           </span>
-          <p>
+          <p className="transition-transform duration-400 ease-in-out hover:scale-110">
             I build web apps with MySql,React and Node.js with clean code and
             simple interface.
           </p>
           <div
-            className={`flex gap-4 ${isOn} ? "border border-white" : "border border-black"`}
+            className={`flex justify-between md:justify-start gap-4 px-10  ${isOn} ? "border border-white" : "border border-black"`}
           >
             <a
               href="#projects"
-              className="px-10 py-2 border border-gray-300 rounded-3xl bg-purple-500"
+              className="px-2 md:px-10 py-2 border border-gray-300 rounded-3xl bg-purple-500 transition-transform duration-400 ease-in-out hover:scale-110"
             >
               View my projects
             </a>
             <a
               href="#contact"
-              className="px-10 py-2 border border-gray-300 rounded-3xl bg-purple-500"
+              className="px-2 md:px-10 py-2 border border-gray-300 rounded-3xl bg-purple-500 transition-transform duration-400 ease-in-out hover:scale-110"
             >
               Get in touch
             </a>
           </div>
-        </div>
-        <div className="h-[500px] w-[600px] rounded-3xl overflow-hidden">
-          <img
-            src={Profile}
-            alt="img"
-            className="h-full w-full object-cover object-center"
-          />
         </div>
       </section>
     </>

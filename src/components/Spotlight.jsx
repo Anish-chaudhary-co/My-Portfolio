@@ -3,7 +3,7 @@ import { useRef, useEffect } from "react";
 const Spotlight = ({
   isOn,
   children,
-  className = "p-20",
+  className = "p-6 md:p-20",
   color = "rgba(174, 172, 255, 1)",
   background = isOn ? "black" : "white",
   radius = 150,

@@ -28,7 +28,7 @@ const navbar = ({ isOn, handleToggle }) => {
           <ToggleBtn isOn={isOn} handleToggle={handleToggle} />
           <a
             href="#contact"
-            className="px-10 text-xl bg-purple-500 rounded-2xl"
+            className="px-10 text-xl bg-purple-500 rounded-2xl transition-transform duration-400 ease-in-out hover:scale-110"
           >
             Hire me
           </a>
@@ -36,12 +36,15 @@ const navbar = ({ isOn, handleToggle }) => {
       </div>
 
       {/* mobile */}
-      <div className="md:hidden w-full h-20 bg-amber-100 border absolute top-0">
-        <button onClick={mobileNav} className="">
-          ☰
-        </button>
+      <div className="md:hidden">
+        <div className="flex justify-between fixed z-50 items-center px-4 w-full h-20 border-b shadow-indigo-500/50 shadow-2xl">
+          <p>Anish</p>
+          <button onClick={mobileNav} className="relative">
+            ☰
+          </button>
+        </div>
         <ul
-          className={`flex flex-col gap-10 cursor-pointer border relative top-14 z-50 h-screen w-40 items-center pt-10 transform translate-transform duration-300 ease-in-out ${open ? "-translate-x-full" : "translate-x-0"}`}
+          className={`flex flex-col gap-10 cursor-pointer border fixed z-50 h-screen w-40 items-center pt-10 transform translate-transform duration-300 ease-in-out ${open ? "-translate-x-full" : "translate-x-0"}`}
         >
           {topic.map((item) => (
             <li key={item}>

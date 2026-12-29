@@ -26,7 +26,7 @@ function App() {
       >
         <Navbar isOn={isOn} handleToggle={handleToggle} />
         <Spotlight isOn={isOn}>
-          <main className="relative">
+          <main className="flex flex-col gap-10 relative">
             <Home isOn={isOn} />
             <Project isOn={isOn} />
             <About isOn={isOn} />
