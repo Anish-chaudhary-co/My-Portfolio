@@ -6,6 +6,7 @@ import Home from "./Pages/home";
 import Project from "./Pages/project";
 import About from "./Pages/about";
 import Skills from "./Pages/skills";
+import Blogs from "./Pages/Blogs";
 import Contact from "./Pages/contact";
 import Footer from "./includes/footer";
 
@@ -31,6 +32,7 @@ function App() {
             <Project isOn={isOn} />
             <About isOn={isOn} />
             <Skills isOn={isOn} />
+            <Blogs isOn={isOn} />
             <Contact isOn={isOn} />
             <a
               href="#home"

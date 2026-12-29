@@ -25,8 +25,11 @@ const home = ({ isOn }) => {
             </h1>
           </span>
           <p className="transition-transform duration-400 ease-in-out hover:scale-110">
-            I build web apps with MySql,React and Node.js with clean code and
-            simple interface.
+            I'm a Frontend Developer passionate about building modern,
+            responsive, and interactive web experiences. I turn ideas into
+            reality through clean code, creative design, and continuous
+            learning. I believe in pushing boundaries, embracing challenges, and
+            getting better with every project I build.
           </p>
           <div
             className={`flex justify-between md:justify-start gap-4 px-10  ${isOn} ? "border border-white" : "border border-black"`}

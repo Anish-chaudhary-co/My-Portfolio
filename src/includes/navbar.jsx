@@ -1,7 +1,7 @@
 import { useState } from "react";
 import ToggleBtn from "../components/toggleBtn";
 
-const topic = ["Home", "Projects", "Skills", "Blogs", "Contact"];
+const topic = ["Home", "Projects", "About", "Skills", "Blogs", "Contact"];
 
 const navbar = ({ isOn, handleToggle }) => {
   const [open, setOpen] = useState(true);
