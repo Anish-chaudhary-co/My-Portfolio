@@ -8,7 +8,7 @@ const home = ({ isOn }) => {
         id="home"
         className="spotlight border min-h-screen p-10 md:pl-50 md:pr-50 md:pt-20 mt-20 md:mt-10 flex flex-col md:flex-row gap-6 md:gap-50"
       >
-        <div className="px-1 py-1 md:h-[500px] md:w-[600px] border rounded-4xl border-indigo-500/50 overflow-hidden transition-transform duration-400 ease-in-out hover:scale-110">
+        <div className="px-1 py-1 mt-5 md:mt-20 md:h-[500px] md:w-[600px] border rounded-4xl border-indigo-500/50 overflow-hidden transition-transform duration-400 ease-in-out hover:scale-110">
           <img
             src={Profile}
             alt="img"

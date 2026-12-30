@@ -10,13 +10,15 @@ import Blogs from "./Pages/Blogs";
 import Contact from "./Pages/contact";
 import Footer from "./includes/footer";
 
-import Spotlight from "./components/Spotlight";
+// import Spotlight from "./components/Spotlight";
+// import { AppRoutes } from "./routes/AppRoutes";
 
 function App() {
   const [isOn, setIsOn] = useState(false);
 
   const handleToggle = () => {
     setIsOn(!isOn);
+    ``;
   };
 
   return (

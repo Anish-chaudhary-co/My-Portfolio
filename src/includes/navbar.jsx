@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { NavLink } from "react-router-dom";
 import ToggleBtn from "../components/toggleBtn";
 
-const topic = ["Home", "About", "Projects", "Skills", "Contact"];
+import { FaTimes } from "react-icons/fa";
+
+const topic = ["Home", "Projects", "About", "Skills", "Contact"];
 
 const navbar = ({ isOn, handleToggle }) => {
   const [open, setOpen] = useState(true);
@@ -10,6 +12,41 @@ const navbar = ({ isOn, handleToggle }) => {
     setOpen(!open);
     console.log(open);
   };
+
+  const [active, setActive] = useState(
+    () => window.location.hash.slice(1) || "home",
+  );
+  useEffect(() => {
+    const updateActive = () => {
+      let current = "home";
+
+      for (const item of topic) {
+        const id = item.toLowerCase();
+        const section = document.getElementById(id);
+
+        if (!section) continue;
+
+        if (section.getBoundingClientRect().top <= 81) {
+          current = id;
+        } else {
+          break;
+        }
+      }
+
+      setActive(current);
+    };
+
+    updateActive();
+
+    window.addEventListener("scroll", updateActive);
+    window.addEventListener("resize", updateActive);
+
+    return () => {
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
+  }, []);
+
   return (
     <>
       <div
@@ -25,7 +62,9 @@ const navbar = ({ isOn, handleToggle }) => {
                 className="relative group inline-block py-1"
               >
                 {item}
-                <span className="absolute bottom-0 left-0 h-0.5 w-full bg-purple-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center group-focus-visible:scale-x-100" />
+                <span
+                  className={`absolute bottom-0 left-0 h-0.5 w-full bg-purple-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center group-focus-visible:scale-x-100 ${active === item.toLowerCase() ? "scale-x-100" : "scale-x-0"}`}
+                />
               </a>
             </li>
           ))}
@@ -44,18 +83,31 @@ const navbar = ({ isOn, handleToggle }) => {
 
       {/* mobile */}
       <div className="md:hidden">
-        <div className="flex justify-between fixed z-50 items-center px-4 w-full h-20 border-b shadow-indigo-500/50 shadow-2xl">
+        <div
+          className={`flex justify-between fixed z-50 items-center px-4 w-full h-20 border-b shadow-indigo-500/50 shadow-2xl ${isOn ? "bg-black" : "bg-white"}`}
+        >
           <p>Anish</p>
-          <button onClick={mobileNav} className="relative">
-            ☰
-          </button>
+          <div className="flex gap-3">
+            <button onClick={mobileNav} className="relative text-2xl">
+              {open ? "☰" : <FaTimes />}
+            </button>
+          </div>
         </div>
         <ul
-          className={`flex flex-col gap-10 cursor-pointer border fixed z-50 h-screen w-40 items-center pt-10 transform translate-transform duration-300 ease-in-out ${open ? "-translate-x-full" : "translate-x-0"}`}
+          className={`flex flex-col gap-10 font-bold fixed z-50 h-screen w-40 items-center pt-10 transform translate-transform duration-300 ease-in-out ${open ? "-translate-x-full" : "translate-x-0"} ${isOn ? "text-white bg-slate-800" : "text-black bg-slate-100"}`}
         >
+          <ToggleBtn isOn={isOn} handleToggle={handleToggle} />
           {topic.map((item) => (
-            <li key={item}>
-              <a href={`#${item.toLowerCase()}`}>{item}</a>
+            <li key={item} onClick={() => setOpen(!open)}>
+              <a
+                href={`#${item.toLowerCase()}`}
+                className="relative group inline-block py-2"
+              >
+                {item}
+                <span
+                  className={`absolute bottom-0 left-0 h-0.5 w-full bg-purple-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center group-focus-visible:scale-x-100 ${active === item.toLowerCase() ? "scale-x-100" : "scale-x-0"}`}
+                />
+              </a>
             </li>
           ))}
         </ul>
