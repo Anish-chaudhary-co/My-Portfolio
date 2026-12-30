@@ -37,7 +37,10 @@ const projects = [
 
 const project = () => {
   return (
-    <section id="projects" className="min-h-screen border">
+    <section
+      id="projects"
+      className="min-h-screen border p-10 md:pl-50 md:pr-50"
+    >
       <div>
         <h1 className="text-4xl font-bold">
           <u>Projects</u>

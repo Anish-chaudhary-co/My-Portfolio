@@ -5,7 +5,7 @@ const about = () => {
   return (
     <section
       id="about"
-      className="min-h-screen p-10 bg-gray-800 text-white flex flex-col md:flex-row items-center justify-center gap-15"
+      className="min-h-screen p-10 md:pl-50 md:pr-50 bg-gray-800 text-white flex flex-col md:flex-row items-center justify-center gap-15"
     >
       <div className="md:h-[30rem] md:w-[60rem] p-2 border rounded-2xl overflow-hidden">
         <img
@@ -35,7 +35,7 @@ const about = () => {
           growing.
         </p>
         <button className="w-40 py-1  rounded-3xl bg-purple-500 text-white font-bold">
-          Learn More
+          Learn More..
         </button>
       </div>
     </section>

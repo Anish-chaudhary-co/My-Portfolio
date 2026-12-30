@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { NavLink } from "react-router-dom";
 import ToggleBtn from "../components/toggleBtn";
 
-const topic = ["Home", "Projects", "About", "Skills", "Blogs", "Contact"];
+const topic = ["Home", "About", "Projects", "Skills", "Contact"];
 
 const navbar = ({ isOn, handleToggle }) => {
   const [open, setOpen] = useState(true);
@@ -19,7 +20,13 @@ const navbar = ({ isOn, handleToggle }) => {
         <ul className="md:flex gap-10 cursor-pointer">
           {topic.map((item) => (
             <li key={item}>
-              <a href={`#${item.toLowerCase()}`}>{item}</a>
+              <a
+                href={`#${item.toLowerCase()}`}
+                className="relative group inline-block py-1"
+              >
+                {item}
+                <span className="absolute bottom-0 left-0 h-0.5 w-full bg-purple-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center group-focus-visible:scale-x-100" />
+              </a>
             </li>
           ))}
         </ul>

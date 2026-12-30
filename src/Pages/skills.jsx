@@ -6,7 +6,7 @@ const skills = () => {
   return (
     <section
       id="skills"
-      className="min-h-screen bg-gray-800 text-white p-10 flex flex-col gap-4"
+      className="min-h-screen bg-gray-800 text-white p-10 md:pl-50 md:pr-50 flex flex-col gap-4"
     >
       <h1 className="text-bold text-5xl font-bold">Technical Skills</h1>
       <p className="font-semibold">
